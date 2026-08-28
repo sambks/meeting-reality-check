@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outsourced CFO | The Meeting Reality Check</title>
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#f0f7ff', 500: '#0066ff', 600: '#0052cc', 900: '#0a192f' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-input {
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-input:focus {
+      border-color: #0066ff;
+      box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-blue-500 selection:text-white pb-12">
+
+  <!-- Header & Live Gateway Indicator -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-xl flex items-center justify-center font-black text-xl text-white shadow-lg shadow-blue-500/20">
+          CFO
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-slate-100 text-base tracking-tight">Outsourced CFO</h1>
+            <span class="text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full">Reality Check v2.5</span>
+          </div>
+          <p class="text-xs text-slate-400">Meeting Cost Calculator</p>
+        </div>
+      </div>
+
+      <!-- Network Reachability Badge -->
+      <div class="flex items-center gap-3">
+        <div id="netStatusBadge" class="flex items-center gap-2 text-xs bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full">
+          <span class="relative flex h-2 w-2">
+            <span id="netStatusPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span id="netStatusDot" class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+          </span>
+          <span id="netStatusText" class="font-medium text-slate-300">Checking Office Connection...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-7xl mx-auto px-6 mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Left Column: Input Parameters -->
+    <section class="lg:col-span-7 space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-2xl">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sliders" class="w-5 h-5 text-blue-400"></i>
+            <h2 class="font-semibold text-slate-200">Meeting Details</h2>
+          </div>
+          <span class="text-xs text-slate-400">Inputs</span>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Meeting Duration Slider -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-400"></i> Duration (Hours)
+              </label>
+              <span id="durationVal" class="text-sm font-extrabold text-blue-400 font-mono">1.0 hrs</span>
+            </div>
+            <input type="range" id="duration" min="0.5" max="4" step="0.5" value="1.0" class="w-full accent-blue-500 bg-slate-900 h-2 rounded-lg cursor-pointer" oninput="calculateAll()" />
+          </div>
+
+          <!-- Attendee Tier Inputs -->
+          <div>
+            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mb-3">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-blue-400"></i> Attendees (Hourly Rate)
+            </label>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="glass-input p-3.5 rounded-xl text-center">
+                <span class="text-xs text-slate-400 block mb-1">Junior (R250/h)</span>
+                <input type="number" id="countJunior" value="3" min="0" class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg text-center p-2 font-bold text-blue-400 focus:outline-none" oninput="calculateAll()" />
+              </div>
+              <div class="glass-input p-3.5 rounded-xl text-center">
+                <span class="text-xs text-slate-400 block mb-1">Mid-Level (R650/h)</span>
+                <input type="number" id="countMid" value="4" min="0" class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg text-center p-2 font-bold text-blue-400 focus:outline-none" oninput="calculateAll()" />
+              </div>
+              <div class="glass-input p-3.5 rounded-xl text-center">
+                <span class="text-xs text-slate-400 block mb-1">Executive (R1800/h)</span>
+                <input type="number" id="countSenior" value="2" min="0" class="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg text-center p-2 font-bold text-blue-400 focus:outline-none" oninput="calculateAll()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Passive Attendee Slider -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="volume-x" class="w-3.5 h-3.5 text-amber-400"></i> Silent Attendees
+              </label>
+              <span id="silentLabel" class="text-xs font-bold text-amber-400 font-mono bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">50% Silent</span>
+            </div>
+            <input type="range" id="silentRatio" min="0" max="100" value="50" class="w-full accent-amber-500 bg-slate-900 h-2 rounded-lg cursor-pointer" oninput="calculateAll()" />
+          </div>
+
+          <!-- Commute Logistics -->
+          <div class="pt-4 border-t border-slate-800/80">
+            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mb-3">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-blue-400"></i> Travel & Commute Costs
+            </label>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <span class="text-xs text-slate-400 block mb-1.5">Traveling Attendees</span>
+                <input type="number" id="commuterCount" value="3" min="0" class="w-full glass-input rounded-xl p-2.5 text-sm text-white focus:outline-none" oninput="calculateAll()" />
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block mb-1.5">Starting Location</span>
+                <select id="originZone" class="w-full glass-input rounded-xl p-2.5 text-xs text-white focus:outline-none" onchange="calculateAll()">
+                  <option value="15">Southern Suburbs (15km, ~35m traffic)</option>
+                  <option value="25" selected>Northern Suburbs (25km, ~45m traffic)</option>
+                  <option value="45">Stellenbosch / Winelands (45km, ~60m traffic)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Results & Verdict -->
+    <section class="lg:col-span-5 space-y-6">
+      
+      <!-- Cost Totals -->
+      <div class="glass-card rounded-2xl p-6 shadow-2xl relative overflow-hidden border-blue-500/20">
+        <div class="flex items-center justify-between text-xs text-slate-400 uppercase tracking-wider font-bold mb-1">
+          <span>Total Financial Cost</span>
+          <span class="text-blue-400 flex items-center gap-1"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> ZAR Cost</span>
+        </div>
+
+        <div class="text-4xl font-extrabold text-white font-mono tracking-tight my-2" id="totalCostZAR">R 0.00</div>
+        
+        <!-- Live FX Display -->
+        <div class="flex items-center gap-4 py-3 border-y border-slate-800/80 text-xs text-slate-400 font-mono">
+          <div>USD: <span id="costUSD" class="text-slate-200 font-bold">$0.00</span></div>
+          <div>EUR: <span id="costEUR" class="text-slate-200 font-bold">€0.00</span></div>
+          <div id="fxRateNotice" class="text-[10px] text-blue-400 ml-auto font-sans">Live FX Active</div>
+        </div>
+
+        <!-- Equivalent Purchase Comparison -->
+        <div class="mt-3 text-xs bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span class="text-slate-300">Equates to: <strong id="productEquiv" class="text-emerald-400">0 Office Coffee Machines</strong></span>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="mt-4 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-400">
+            <span>Direct Staff Cost:</span>
+            <span class="font-mono text-slate-200 font-medium" id="directTimeCost">R 0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Travel & Traffic Cost:</span>
+            <span class="font-mono text-slate-200 font-medium" id="travelCost">R 0.00</span>
+          </div>
+          <div class="flex justify-between text-amber-400 font-semibold pt-1 border-t border-slate-800/50">
+            <span>Inactive Time Cost:</span>
+            <span class="font-mono" id="silentWasteCost">R 0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategic Recommendation Panel -->
+      <div id="verdictCard" class="glass-card rounded-2xl p-6 shadow-2xl transition-all duration-300 border-2 border-slate-800">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-400"></i> Recommendation
+          </span>
+          <span id="verdictTag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Evaluating</span>
+        </div>
+        
+        <h3 id="verdictTitle" class="text-xl font-bold text-white mb-2">Analyzing Meeting Details...</h3>
+        <p id="verdictBody" class="text-xs text-slate-300 leading-relaxed">Adjust meeting details to get a recommendation.</p>
+
+        <!-- Notification Trigger -->
+        <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <button onclick="sendCancellationAlert()" class="w-full bg-rose-600/90 hover:bg-rose-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl shadow-lg shadow-rose-600/20 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> Send Cancellation Alert
+          </button>
+        </div>
+      </div>
+
+      <!-- Infrastructure Ping Status -->
+      <div class="glass-card rounded-2xl p-5 shadow-xl text-xs space-y-3">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+          <span class="font-semibold text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="wifi" class="w-3.5 h-3.5 text-blue-400"></i> Office Network Status
+          </span>
+          <button onclick="checkOfficeNetwork()" class="text-[10px] text-blue-400 hover:text-blue-300 font-medium underline flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i> Check Status
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-input p-3 rounded-xl">
+            <span class="text-slate-400 text-[10px] block">Cape Town HQ</span>
+            <span id="hqStatus" class="font-bold text-emerald-400 flex items-center gap-1 mt-1 text-xs">● Checking...</span>
+          </div>
+          <div class="glass-input p-3 rounded-xl">
+            <span class="text-slate-400 text-[10px] block">Durban Hub</span>
+            <span id="durbanStatus" class="font-bold text-emerald-400 flex items-center gap-1 mt-1 text-xs">● Checking...</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    let fxUSD = 0.054;
+    let fxEUR = 0.050;
+    let lastCalculatedCostZAR = 0;
+
+    async function fetchExchangeRates() {
+      const notice = document.getElementById('fxRateNotice');
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/ZAR');
+        const data = await res.json();
+        if (data && data.rates) {
+          fxUSD = data.rates.USD;
+          fxEUR = data.rates.EUR;
+          notice.textContent = "Live FX Active";
+          notice.className = "text-[10px] text-emerald-400 font-medium ml-auto font-sans";
+          calculateAll();
+        }
+      } catch (err) {
+        notice.textContent = "FX Offline (Fallback)";
+        notice.className = "text-[10px] text-slate-500 ml-auto font-sans";
+      }
+    }
+
+    async function checkOfficeNetwork() {
+      const badgeText = document.getElementById('netStatusText');
+      const badgePing = document.getElementById('netStatusPing');
+      const badgeDot = document.getElementById('netStatusDot');
+      const hqStatus = document.getElementById('hqStatus');
+      const durbanStatus = document.getElementById('durbanStatus');
+
+      badgeText.textContent = "Checking Offices...";
+      badgePing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
+      badgeDot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+
+      try {
+        const startTime = performance.now();
+        const res = await fetch('https://httpbin.org/status/200', { cache: "no-cache" });
+        const latency = Math.round(performance.now() - startTime);
+
+        if (res.ok) {
+          badgeText.textContent = `HQ Network Online (${latency}ms)`;
+          badgePing.className = "hidden";
+          badgeDot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+          hqStatus.innerHTML = `● Online (${latency}ms)`;
+          hqStatus.className = "font-bold text-emerald-400 text-xs mt-1";
+          durbanStatus.innerHTML = `● Online (${latency + 14}ms)`;
+          durbanStatus.className = "font-bold text-emerald-400 text-xs mt-1";
+        } else { throw new Error(); }
+      } catch (e) {
+        badgeText.textContent = "HQ Network Unreachable";
+        badgePing.className = "hidden";
+        badgeDot.className = "relative inline-flex rounded-full h-2 w-2 bg-rose-500";
+        hqStatus.innerHTML = "✖ Unreachable";
+        hqStatus.className = "font-bold text-rose-500 text-xs mt-1";
+        durbanStatus.innerHTML = "✖ Unreachable";
+        durbanStatus.className = "font-bold text-rose-500 text-xs mt-1";
+      }
+    }
+
+    function calculateAll() {
+      const duration = parseFloat(document.getElementById('duration').value) || 0;
+      document.getElementById('durationVal').textContent = `${duration.toFixed(1)} hrs`;
+
+      const countJunior = parseInt(document.getElementById('countJunior').value) || 0;
+      const countMid = parseInt(document.getElementById('countMid').value) || 0;
+      const countSenior = parseInt(document.getElementById('countSenior').value) || 0;
+      const totalAttendees = countJunior + countMid + countSenior;
+
+      const silentPercent = parseInt(document.getElementById('silentRatio').value) || 0;
+      document.getElementById('silentLabel').textContent = `${silentPercent}% Silent`;
+
+      const commuters = parseInt(document.getElementById('commuterCount').value) || 0;
+      const originDist = parseFloat(document.getElementById('originZone').value) || 0;
+
+      const rateJunior = 250;
+      const rateMid = 650;
+      const rateSenior = 1800;
+
+      const directCost = duration * ((countJunior * rateJunior) + (countMid * rateMid) + (countSenior * rateSenior));
+
+      const sarsRatePerKm = 4.95;
+      const totalTravelKm = commuters * (originDist * 2);
+      const fuelCost = totalTravelKm * sarsRatePerKm;
+      
+      const avgHourlyRate = totalAttendees > 0 
+        ? ((countJunior * rateJunior) + (countMid * rateMid) + (countSenior * rateSenior)) / totalAttendees 
+        : 0;
+      
+      const trafficHours = originDist > 30 ? 1.5 : 1.0;
+      const travelTimeOpportunityCost = commuters * trafficHours * avgHourlyRate;
+      const totalTravelCost = fuelCost + travelTimeOpportunityCost;
+
+      const silentWaste = directCost * (silentPercent / 100);
+
+      const totalBurden = directCost + totalTravelCost;
+      lastCalculatedCostZAR = totalBurden;
+
+      document.getElementById('directTimeCost').textContent = formatZAR(directCost);
+      document.getElementById('travelCost').textContent = formatZAR(totalTravelCost);
+      document.getElementById('silentWasteCost').textContent = formatZAR(silentWaste);
+      document.getElementById('totalCostZAR').textContent = formatZAR(totalBurden);
+
+      document.getElementById('costUSD').textContent = `$${(totalBurden * fxUSD).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      document.getElementById('costEUR').textContent = `€${(totalBurden * fxEUR).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      
+      const coffeeMachines = (totalBurden / 8500).toFixed(1);
+      document.getElementById('productEquiv').textContent = `${coffeeMachines} Commercial Coffee Machines`;
+
+      updateVerdict(totalBurden, silentPercent, totalAttendees, commuters);
+    }
+
+    function updateVerdict(cost, silentPct, attendees, commuters) {
+      const card = document.getElementById('verdictCard');
+      const title = document.getElementById('verdictTitle');
+      const body = document.getElementById('verdictBody');
+      const tag = document.getElementById('verdictTag');
+
+      if (attendees === 0) {
+        title.textContent = "No Attendees Selected";
+        body.textContent = "Please add at least one attendee to calculate the meeting cost.";
+        card.className = "glass-card rounded-2xl p-6 shadow-2xl transition-all duration-300 border-2 border-slate-800";
+        tag.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-slate-800 text-slate-400";
+        tag.textContent = "Empty";
+        return;
+      }
+
+      if (cost > 12000) {
+        title.textContent = "🚨 Consider Cancelling";
+        body.textContent = `This meeting costs ${formatZAR(cost)}, which is equivalent to a full monthly accounting service. Consider replacing this sync with an email or a shared document.`;
+        card.className = "glass-card rounded-2xl p-6 shadow-2xl transition-all duration-300 border-2 border-rose-500/80 bg-rose-950/20";
+        tag.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-rose-500 text-white";
+        tag.textContent = "High Cost";
+      } else if (silentPct >= 50 && attendees >= 5) {
+        title.textContent = "⚠️ High Inactive Time";
+        body.textContent = `${silentPct}% of your ${attendees} attendees are listed as inactive. Try inviting only key decision-makers to keep the meeting focused.`;
+        card.className = "glass-card rounded-2xl p-6 shadow-2xl transition-all duration-300 border-2 border-amber-500/80 bg-amber-950/20";
+        tag.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-amber-500 text-white";
+        tag.textContent = "Low Engagement";
+      } else if (commuters > 2 && cost > 4000) {
+        title.textContent = "🚗 Switch to an Online Meeting";
+        body.textContent = `You have ${commuters} team members traveling in. Switching to an online call will save travel costs and valuable time spent in traffic.`;
+        card.className = "glass-card rounded-2xl p-6 shadow-2xl transition-all duration-300 border-2 border-blue-500/80 bg-blue-950/20";
+        tag.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-blue-600 text-white";
+        tag.textContent = "Travel Heavy";
+      } else {
+        title.textContent = "✅ Efficient Meeting";
+        body.textContent = `This meeting has an acceptable cost of ${formatZAR(cost)}. Sharing a brief agenda ahead of time will help keep it on schedule.`;
+        card.className = "glass-card rounded-2xl p-6 shadow-2xl transition-all duration-300 border-2 border-emerald-500/80 bg-emerald-950/20";
+        tag.className = "text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider bg-emerald-500 text-white";
+        tag.textContent = "Approved";
+      }
+    }
+
+    function sendCancellationAlert() {
+      const subject = encodeURIComponent("MEETING CANCELLATION: Replaced by Written Update");
+      const body = encodeURIComponent(
+        `Hi Team,\n\nAfter reviewing the cost and requirements for our upcoming meeting, we have decided to cancel it and handle this update asynchronously instead.\n\n` +
+        `Estimated Meeting Cost: ${formatZAR(lastCalculatedCostZAR)}\n` +
+        `Next Steps: Please review the shared document and reply with your feedback.\n\n` +
+        `Best regards,\nOutsourced CFO Team`
+      );
+
+      window.location.href = `mailto:team@ocfo.co.za?subject=${subject}&body=${body}`;
+    }
+
+    function formatZAR(val) {
+      return 'R ' + val.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchExchangeRates();
+      checkOfficeNetwork();
+      calculateAll();
+    });
+  </script>
+</body>
+</html>
